@@ -1,0 +1,922 @@
+{
+  "application": "JobConnect VS Code",
+  "exportedAt": "2026-11-07T21:04:52.348117+00:00",
+  "deviceDataIncluded": false,
+  "files": [
+    {
+      "path": ".env.example",
+      "sha256": "d565feeaf24dccf577449cea311ee71dd6add54a1725d95df2d94066cdd710d2",
+      "bytes": 405
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "321bafa8de211d28a7b32df983c0989489ff6391842add5847718e9189c17e17",
+      "bytes": 708
+    },
+    {
+      "path": ".npmrc",
+      "sha256": "e095222e4d87921fc904937780deee9f97a3f11b0773e24b1d6020fbd2c0c0ae",
+      "bytes": 94
+    },
+    {
+      "path": "README.md",
+      "sha256": "1bab3c0c52cb2ac8e40b6082db1fb30a154acc9fde7f95d96bf9947fd1282382",
+      "bytes": 9541
+    },
+    {
+      "path": "package.json",
+      "sha256": "4e7dc5f4309aa61e9e06a0c92b5e952ba090b91d12978d2fa02b1f4dfe4ba995",
+      "bytes": 1186
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "33d4e0383eaa8c8111665f5f71f0f53480146608e8748c4e65b1f101a424389b",
+      "bytes": 346224
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "sha256": "12e29a2704b801058dab44db50f747af8469628223ff9fad50f1d4a7f48249a4",
+      "bytes": 1014
+    },
+    {
+      "path": "tsconfig.base.json",
+      "sha256": "2dfaa6f6168f618e0e6deff048c17e4f5f73d59325bd935d471905ae6773585c",
+      "bytes": 692
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "8883c5dbf9e073ef0c7e91769b3e4abccca022df69b62fa7518d73e1512b37ef",
+      "bytes": 236
+    },
+    {
+      "path": ".vscode/extensions.json",
+      "sha256": "fefca056800ed01dae1da6ca1ebfc372e8011e3c035ca04d0e204e1216cad70e",
+      "bytes": 90
+    },
+    {
+      "path": ".vscode/launch.json",
+      "sha256": "7ca42f0b64c577a68d7cdc8b8769e8b0ab035a547ae14eb02a1dd19f25a28443",
+      "bytes": 759
+    },
+    {
+      "path": ".vscode/settings.json",
+      "sha256": "4c104be248edace720984122df5a7075abb4a3e39d2554698d35bcef71873066",
+      "bytes": 161
+    },
+    {
+      "path": ".vscode/tasks.json",
+      "sha256": "03568134e64f27b5219d96aa177cb40323c87ed8ba001e57b93659cbf4ec3e09",
+      "bytes": 547
+    },
+    {
+      "path": "artifacts/api-server/.tsbuildinfo",
+      "sha256": "272655159219660e2beaf0a58f35b2510c3e20a827c4be0d2f801bd6a8327d61",
+      "bytes": 154351
+    },
+    {
+      "path": "artifacts/api-server/build.mjs",
+      "sha256": "a268757bc319f2ccaf2f2661d6616ea9cab3c8d8bc45b46b0ebfdb2bc6180267",
+      "bytes": 3455
+    },
+    {
+      "path": "artifacts/api-server/dev.mjs",
+      "sha256": "52b8676b2b145a4d396e814368300c8085331b5e8e3268dcb798939da48dd239",
+      "bytes": 762
+    },
+    {
+      "path": "artifacts/api-server/package.json",
+      "sha256": "63e96b7d8513f5e96ba5fea3d882419051d4dbb977ad561f12b88af700754109",
+      "bytes": 931
+    },
+    {
+      "path": "artifacts/api-server/tsconfig.json",
+      "sha256": "aa300909ccd1d4282761b5d6549a174717b663bb56cb0f59d107d4b3d96cb009",
+      "bytes": 335
+    },
+    {
+      "path": "artifacts/api-server/src/app.ts",
+      "sha256": "ce8c49a873709c92e2164a3e9d145aa2853b592e11d21ec668a43ed06e39a46a",
+      "bytes": 673
+    },
+    {
+      "path": "artifacts/api-server/src/index.ts",
+      "sha256": "82ecf2792a39fd7c6abf7e9e1ea15c64fd80eb05a47a38286752d0d4058321ff",
+      "bytes": 542
+    },
+    {
+      "path": "artifacts/api-server/src/lib/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "artifacts/api-server/src/lib/adminAuth.test.mjs",
+      "sha256": "0b1d11718e167fe045515cc643ede7908102ca1ae12c0c295dcbed2c280aea49",
+      "bytes": 2519
+    },
+    {
+      "path": "artifacts/api-server/src/lib/adminAuth.ts",
+      "sha256": "bc2a8514f9e43ffc94f02ce441d919ef48b60a6661498e662d453f99f65a6edc",
+      "bytes": 3643
+    },
+    {
+      "path": "artifacts/api-server/src/lib/callingState.ts",
+      "sha256": "60e14db1d4dd8a708fe2a8189a6ef9e15766989303a61a9927f8d9d47149a72b",
+      "bytes": 2973
+    },
+    {
+      "path": "artifacts/api-server/src/lib/databaseBackup.ts",
+      "sha256": "33c4a2c42205c86de1f1d5dc25535127b11de11e76b5ff898ad6aab8d0f2ba9b",
+      "bytes": 1792
+    },
+    {
+      "path": "artifacts/api-server/src/lib/logger.ts",
+      "sha256": "29e1ca75036fe917595a3a74fd450857d845836fe0625c30b9caa02df4acba62",
+      "bytes": 421
+    },
+    {
+      "path": "artifacts/api-server/src/lib/memberAuth.ts",
+      "sha256": "8426af6e27663f402a45e1edb96c78029c7ecce5d995acd7a927dd6ad9df30de",
+      "bytes": 2304
+    },
+    {
+      "path": "artifacts/api-server/src/middlewares/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "artifacts/api-server/src/routes/admin.ts",
+      "sha256": "2787ede289974e9d086b8c157153f5071617f753d7905aaad37255a7b0c4260d",
+      "bytes": 10166
+    },
+    {
+      "path": "artifacts/api-server/src/routes/calling.ts",
+      "sha256": "fead2c1c238cdb951c5db8660f61a33da630e9717f11de037584853db6a3f20a",
+      "bytes": 8613
+    },
+    {
+      "path": "artifacts/api-server/src/routes/health.ts",
+      "sha256": "0386ceddb4ff4bff220af72ca38a62191ad95a2f41fd619df3bb9ceffce03db2",
+      "bytes": 288
+    },
+    {
+      "path": "artifacts/api-server/src/routes/index.ts",
+      "sha256": "f4abd7198d62521a5bf41b103f5a34d9917aa81851c8851bfbfea634cb2d1088",
+      "bytes": 423
+    },
+    {
+      "path": "artifacts/api-server/src/routes/members.ts",
+      "sha256": "859f783c3bef2953173f4d4b7d6bbb38318bd7f57af24207f2c5f2742cfc108c",
+      "bytes": 19343
+    },
+    {
+      "path": "artifacts/api-server/src/routes/posts.ts",
+      "sha256": "5d7b4f49cd2e07a125e6f3e1a75b8af307c5013ed4a8cf863c7f2daef52bfea2",
+      "bytes": 7504
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/.gitignore",
+      "sha256": "89b4e2fe3cd2b48b0702443bc16f3e21718ebe65bd47076ad3f40ccabfb2ef8f",
+      "bytes": 417
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/app.json",
+      "sha256": "2b54f7d60df9e9eb95753bfe14bbf4683218c5d01d9438a64ad15f1b90c7c534",
+      "bytes": 698
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/expo-env.d.ts",
+      "sha256": "6fc02634da46d3edc5a88eec9173ba6bf709726be3cba83c73ebd8e859d5c147",
+      "bytes": 110
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/metro.config.js",
+      "sha256": "0d2906cd24cc51269fbca472f3f68ab2fd79ad2347f301745811363270943d7c",
+      "bytes": 106
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/package.json",
+      "sha256": "4f7a3234f0c444b217327531db945b50ed0ade2414f32bbf6b8dec0ac92097ed",
+      "bytes": 2074
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/tsconfig.json",
+      "sha256": "f2d0fe69cd0a7aebe49ac3627c7f2f992d764de0c9697efa99acd99e61d8d54f",
+      "bytes": 320
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/app/+not-found.tsx",
+      "sha256": "4ce0de1be2578ecf74b8b2f7761a145cbe834a33a07741a08e377fc76bc7c03b",
+      "bytes": 1005
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/app/_layout.tsx",
+      "sha256": "1bdca429c8340e0f6a503ac6bd8c47516edd43cc058f86974ac3fb415a593794",
+      "bytes": 3257
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/app/access.tsx",
+      "sha256": "cb44f8a748268c5fdf44fae7ef33989ab8cfcd29888844f9a49ba921fca53c85",
+      "bytes": 503
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/app/admin-login.tsx",
+      "sha256": "b0e5a38362594fb73b476353d464fca9992e755c8c9748b4dc058c8b49f262a4",
+      "bytes": 11908
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/app/admin-preview.tsx",
+      "sha256": "09effd48fe4dfd5d27c0080f9fcb5d602a6f5d183ec6aba2f20c7ff22bec3228",
+      "bytes": 239
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/app/auth.tsx",
+      "sha256": "68b283b2226703f737b9ae5a73c37aa56212f863c4a3c90bfe69fd7396de2642",
+      "bytes": 24198
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/app/calls.tsx",
+      "sha256": "ccbd77681a558db478597b751340df4267be6f4c65cf222f511b283eda630fff",
+      "bytes": 7049
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/app/change-password.tsx",
+      "sha256": "292a6d2cd1d5232388d45a87b7c828fcdadd412fa46bd81aaef77a6642d55dd2",
+      "bytes": 6934
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/app/edit-profile.tsx",
+      "sha256": "3e14fac86973b330f9ffa015f50efbc9fade37e3a4c7175c79a190d7b3073d26",
+      "bytes": 7175
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/app/inbox.tsx",
+      "sha256": "2c0cdbe6fec23ba45dd7087f239aa3803cd4edbe49a18d18f2a012ad8894c66d",
+      "bytes": 25003
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/app/index.tsx",
+      "sha256": "e1a815f522918cde8d0e57808c9d34b17276ce2f98864ed64df5b79825bf307b",
+      "bytes": 36
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/app/member-profile.tsx",
+      "sha256": "3f2a5ac37b6945ca435d60d10640d3fa421de4c16c0c752dda005663249e2408",
+      "bytes": 4673
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/app/opportunity.tsx",
+      "sha256": "c78288ecb69d78855ef8db5bdf4f4480c298a42a3965ef22d97580a320faebf2",
+      "bytes": 1881
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/app/settings.tsx",
+      "sha256": "7a2eb9a7308d486a256bf7984a2f527b7a6b675cde7b3afe12cea5ebc26c650f",
+      "bytes": 12830
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/app/welcome.tsx",
+      "sha256": "98b9cd9cd1d855a46299e6128d8dc977760c7a039bb48437c97ec51030570854",
+      "bytes": 506
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/app/(main)/_layout.tsx",
+      "sha256": "8929b2953ac7d169a6e0feea3c374a940c02054d6e6e31287c4a8574f8b200f9",
+      "bytes": 2643
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/app/(main)/create.tsx",
+      "sha256": "60e9df85efd1bd83be2fceb2797a883d3c729dba6de4badb6c943d5cc732895e",
+      "bytes": 10202
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/app/(main)/home.tsx",
+      "sha256": "52eacc6cf4ec49c9597f0d775f596d9356f91d5ba41f950ea0844710fc52d9ae",
+      "bytes": 26758
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/app/(main)/notifications.tsx",
+      "sha256": "2d0124460157e87782b68cfc210e347dd17ff0fe53160166fa9932ffb28845cc",
+      "bytes": 3757
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/app/(main)/profile.tsx",
+      "sha256": "81117926538b5e14b39b068965bc480d47042ff0d1e9c15a3215d423af661879",
+      "bytes": 6872
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/app/(main)/search.tsx",
+      "sha256": "b7020eb07ea49318f92599d632d92e0cd0841bb0d9b2e212e89bfba8dc7d257e",
+      "bytes": 4685
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/assets/images/icon.png",
+      "sha256": "119462bb78eb240a65c869fc067ee599639b3cb5a41953f25c07b17d2a8c7e0f",
+      "bytes": 393493
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/assets/images/jobconnect-green-icon.png",
+      "sha256": "3b993a5268edae2108cdb37299b601a2244188ce1488837765b94175f5fe3e19",
+      "bytes": 973189
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/assets/images/jobconnect-icon.png",
+      "sha256": "3ef72bbe6144385ddb1056672f17e7ffe223c9de7866d434d6ba822f954a50c7",
+      "bytes": 966971
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/assets/images/profile-avatar.jpeg",
+      "sha256": "38058442933c6420c8de8e269622eb0fd5b0519bd6be5537d12c26a513759aca",
+      "bytes": 10820
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/assets/images/profile-avatar.png",
+      "sha256": "85b58bfe36dee498a8d6543b8fe26cfd1f9df685c0e4516154c0763bee01446b",
+      "bytes": 1520784
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/components/AdminDashboard.tsx",
+      "sha256": "495828011868bc9021bf04ae77d5f0ccc675d0497aedb444124d3c9ef8c11a14",
+      "bytes": 33875
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/components/AdminOperationsDashboard.tsx",
+      "sha256": "49b606ecb06f0dd6dd9c050c9023986fc7a092c4b35fcab9c92bf2a2ebd93269",
+      "bytes": 24906
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/components/BrandedWelcomeScreen.tsx",
+      "sha256": "a562307df7a6adfb3afe3b03d7682e81e2d7f642d5f9e86aba71c58451eb1cdb",
+      "bytes": 4469
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/components/ErrorBoundary.tsx",
+      "sha256": "4e6d457cbb4b8c25922e431e08f3a60c036bada40482999ccd897d510334c846",
+      "bytes": 1673
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/components/ErrorFallback.tsx",
+      "sha256": "afd5093c4c57531ba51fd1c4698177064c2576ce43d9a65978c9bf1b0f2aa531",
+      "bytes": 6702
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/components/KeyboardAwareScrollViewCompat.tsx",
+      "sha256": "18036756a64a38af38e351f865cdf0cb006af076d7bf40f110c8e95bb8daf8d8",
+      "bytes": 962
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/components/LogoutConfirmation.tsx",
+      "sha256": "d1478aaf66aa5cc032fef2313a2dcd8e7d053dc24a8781c758436d5fcbd62ed7",
+      "bytes": 2475
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/components/MainHeader.tsx",
+      "sha256": "4ef8cdfee6903e29b21f28b46641c44f3f47893f4f52963f8d4dbccbecc73bf3",
+      "bytes": 1769
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/components/ProfileAccountMenu.tsx",
+      "sha256": "73b4a69d3bd9f9578624ab29ad23a7eca088e255e2f4584811b294e550ee13a1",
+      "bytes": 4948
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/components/ProfileShare.tsx",
+      "sha256": "02eec0bef78a4dd6bfe9cbbe837851e0e859f6de4379e3dbf03f5e936d4bf5f9",
+      "bytes": 4137
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/components/VoiceNotes.tsx",
+      "sha256": "85630edd27ab0af218962b6ce0912326000d12b9003b8870e40e87f97addc186",
+      "bytes": 6299
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/components/VoiceNotes.web.tsx",
+      "sha256": "86b2140726cf47fb5de2377a131bd75661d379375717d9b0b52483db4f411f4d",
+      "bytes": 8622
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/components/calling/CallOverlay.tsx",
+      "sha256": "927dfe2d9bebfb29c248ec9e1356398af15ee8fe073f9607c2fb3a0fd1587bb8",
+      "bytes": 5574
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/components/calling/CallingContext.ts",
+      "sha256": "8733be68771ff949c24255e0cb1ef3072bacc31c3eb10c024769c5299ea35562",
+      "bytes": 1015
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/components/calling/CallingProvider.tsx",
+      "sha256": "2756c0504711622c33f4745b2b7b2ec99ab59ec84c63d2f952e15502045ba105",
+      "bytes": 671
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/components/calling/CallingProvider.web.tsx",
+      "sha256": "e89d9add8324d12059fe216cc1e539e43e1e9b6eb36dce0aa8c1fab0a04da2d8",
+      "bytes": 13144
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/constants/colors.ts",
+      "sha256": "7703795db1d0792d04f3d539d523321c5139215d01f50ab046f53fcea69e032b",
+      "bytes": 2216
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/hooks/useColors.ts",
+      "sha256": "0f6fcd176172408bf52191ec659eaeae1ffb6942fa64f5135af352920915bdb1",
+      "bytes": 1606
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/lib/accountStore.ts",
+      "sha256": "e21910fb873be47f698883827f038b2656ce0aff9b6068bcfbea1423ec263225",
+      "bytes": 14338
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/lib/adminApi.ts",
+      "sha256": "e6ab0a80f3a705fa49e67df2e2da05ed2cb34dcf2dec7282aaf80d80e74e9bdc",
+      "bytes": 3137
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/lib/callingApi.ts",
+      "sha256": "eb7c794ceda085335aaca47dbffdd1c5084d711d5a1a99a16bd8964cc34bc290",
+      "bytes": 1417
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/lib/callingLifecycle.ts",
+      "sha256": "8d57768258facf418229c8d24fe33405753223a3e7a418a37d7e95dd3d6fc949",
+      "bytes": 1472
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/lib/memberApi.ts",
+      "sha256": "79fa53e96509c0475b9b79dc9c1797eb00f78d55d710f50f371bc9d85465d185",
+      "bytes": 4327
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/lib/messageStore.ts",
+      "sha256": "b91151476f026c090bce0ee686152bbe9d3c6d71808fd07c03f62a23e03ae05a",
+      "bytes": 5297
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/lib/postStore.ts",
+      "sha256": "2d043925066dfac18f2fea11433de4b6a9dd1793ba8ee223226a423156078173",
+      "bytes": 15526
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/lib/postTime.ts",
+      "sha256": "aa679888cb0381673b0c1ed5a1ff715de624841d3f64ec6c9ce3b4b1b1480373",
+      "bytes": 413
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/server/serve.js",
+      "sha256": "1d267b22bc8fd4d14f31cdfbe6cb4a135a6f86251932e2c664b75ceaa4974411",
+      "bytes": 1566
+    },
+    {
+      "path": "artifacts/jobconnect-mobile/server/templates/landing-page.html",
+      "sha256": "ede561143f1acb3fbb10fc91a441bc48a312ebd3c98dec400f90788067829355",
+      "bytes": 12566
+    },
+    {
+      "path": "database/export-browser-data.js",
+      "sha256": "27493b6ef09b9217daf3dea7a2637f7b67f639a63cf48283875bb41fa5d2a0a4",
+      "bytes": 903
+    },
+    {
+      "path": "database/jobconnect-development.sql",
+      "sha256": "376090d81314c342b60d5f6af476a791fde8925214fe1cc03f2f1c2b6f54c112",
+      "bytes": 7131
+    },
+    {
+      "path": "lib/api-client-react/package.json",
+      "sha256": "ae70f97a12d1f7e7cbb291b5ffd1d6893f0d7a0ff7721a21e615d47bccfad789",
+      "bytes": 265
+    },
+    {
+      "path": "lib/api-client-react/tsconfig.json",
+      "sha256": "7e9d09ae244912d5d1add40373fc8dfb98200e903c0994aba4faee4a5afc3489",
+      "bytes": 251
+    },
+    {
+      "path": "lib/api-client-react/src/custom-fetch.ts",
+      "sha256": "3a5605ea89571cca7ea9412a230a40954e3a3f1d94d7a566271480165bf5e03c",
+      "bytes": 11377
+    },
+    {
+      "path": "lib/api-client-react/src/index.ts",
+      "sha256": "7974b36e3973a8d0c403589bcf8d8aca7547c5c42c4b73924d05f49de18809e5",
+      "bytes": 194
+    },
+    {
+      "path": "lib/api-client-react/src/generated/api.schemas.ts",
+      "sha256": "69b3046917ce5da035b9ac18f7e8b1b2e63126edac5d37166ec6e40c4332a420",
+      "bytes": 9409
+    },
+    {
+      "path": "lib/api-client-react/src/generated/api.ts",
+      "sha256": "8f3af5440ab2ebaad32d7a674d8b54e3aaf0e64ee1538fce107b29e126196328",
+      "bytes": 66325
+    },
+    {
+      "path": "lib/api-spec/openapi.yaml",
+      "sha256": "1563c1b63b816f123c72e45dd73eb74fa54de60382e9b4bc176c71ddf5f9b63b",
+      "bytes": 30023
+    },
+    {
+      "path": "lib/api-spec/orval.config.ts",
+      "sha256": "17bbe15ed439c69c5a900398b2a146e4c8d8c79365479cb0ca9adc4dd4058776",
+      "bytes": 2051
+    },
+    {
+      "path": "lib/api-spec/package.json",
+      "sha256": "a1343aa275d419508a6a4c481e433958728f6437569991e6054326262f9ba70a",
+      "bytes": 228
+    },
+    {
+      "path": "lib/api-zod/package.json",
+      "sha256": "07009861b2ba8decccb4e9d78d743cb7273bd91915231b5eb1463b296efca13e",
+      "bytes": 189
+    },
+    {
+      "path": "lib/api-zod/tsconfig.json",
+      "sha256": "bb52c0e8b13e658570a208d946cb874fdf2b8d990f7c228f96fb24254c9c5a95",
+      "bytes": 221
+    },
+    {
+      "path": "lib/api-zod/src/index.ts",
+      "sha256": "effb7d33b5df99004c9b1a840944516ca3ad65cbcd3ae2fcc717c505814ce039",
+      "bytes": 68
+    },
+    {
+      "path": "lib/api-zod/src/generated/api.ts",
+      "sha256": "bb921ea9d581b3ad9d75ce2310edbeabf4a2e2a643c877f33a4ff2df9501388e",
+      "bytes": 17398
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/adminCredentials.ts",
+      "sha256": "79dc2a48a5bd8eab0e27ee89d0269d01ce2c1842c871fce8d1fe0547594ce04c",
+      "bytes": 283
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/adminDashboard.ts",
+      "sha256": "e0ac87ecab9ec8a3598c35528dc8e4776248b670814281f80c0b0d942c57bfe5",
+      "bytes": 543
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/adminJobPost.ts",
+      "sha256": "a7b6e598db0f3712fa0e9fc3494857bb729636f0ab0fad9077399462ade24be2",
+      "bytes": 286
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/adminJobPosts.ts",
+      "sha256": "e76406efb335cb61bb25237bc66949c4f3065b9d2b882a060886e09b550104b6",
+      "bytes": 224
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/adminLoginSession.ts",
+      "sha256": "b8af44d0d1a2174f5f15881746111fe2610bcbb9b8e3c8798f3d5398ca56ab39",
+      "bytes": 323
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/adminLoginSessionRole.ts",
+      "sha256": "979499caf66c49dc08367b83cc974bfcf48f7f9d6504e43c27589cbddda5be29",
+      "bytes": 301
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/adminLogoutResult.ts",
+      "sha256": "71f8420cc185d58718666b13c5d8b5fc080ac9bcdf48ecf05b269696f643e3e0",
+      "bytes": 182
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/adminPostReport.ts",
+      "sha256": "9320845aa8a762261c55fc5de9aa1459b079b7d0ce4446799a5b27e0e9b146b9",
+      "bytes": 598
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/adminPostReportStatus.ts",
+      "sha256": "b07b6b7a8d78f0a0aa0880a603b50c8a701358cc86d4776b41c3f187c198d726",
+      "bytes": 355
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/adminPostReports.ts",
+      "sha256": "1fb8ccffe7ff8ba0f6148a081832892d474438bc0c0612cc27527ae912130cea",
+      "bytes": 236
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/adminReportUpdateInput.ts",
+      "sha256": "dfde635a06ab6bd994f76c2731dd194eda927e012c81d50438a2ce9b81f0ccb9",
+      "bytes": 296
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/adminReportUpdateInputStatus.ts",
+      "sha256": "491d4dcc9024c5873739c3d93ec6a21f22896a204b3ca599cf1bcae13e18ca17",
+      "bytes": 361
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/adminSessionInfo.ts",
+      "sha256": "f0ea2899fb3a5a0b36b335632dd8bf1245cee87e44653d1c5e7ca1d6aca77099",
+      "bytes": 302
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/adminSessionInfoRole.ts",
+      "sha256": "46990ddca11fa02ded1daa46e6058c988a1db608d76b676c16b5ed37cdff8a64",
+      "bytes": 297
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/callingCandidate.ts",
+      "sha256": "b4b1f39574fec5d21815ff6086715fcb1494c2c1fc5f360c69c77dc39251e962",
+      "bytes": 372
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/callingClosure.ts",
+      "sha256": "94a6e72579b7a5aa445a1406e12c58c440fb4f4597448f7ba25862ddb2b8e07d",
+      "bytes": 264
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/callingClosureAction.ts",
+      "sha256": "eff30d4e2484c60789f0e504f378e680be8b6d7c0c92d81f3bc1b0994a8fbb9a",
+      "bytes": 327
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/callingCredentials.ts",
+      "sha256": "9d7ee78c45cc34fb283e916c4d9d5db81be3e46bc1b7ccc6513a2c6ae1975849",
+      "bytes": 578
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/callingCredentialsMethod.ts",
+      "sha256": "73dcbfe40384ff76bd14fb163046bfb64f153d6883d80c2c9d54a05165cc9256",
+      "bytes": 331
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/callingDescription.ts",
+      "sha256": "7af4f774c6623e7840edcd917197aca237a1aedd4d2244e00ef1c86055d3669b",
+      "bytes": 345
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/callingDescriptionType.ts",
+      "sha256": "bf67705cba14077fadba5dc37ed7e44b13f2109a5011d5495aed0e8fbecc1539",
+      "bytes": 325
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/callingErrorResponse.ts",
+      "sha256": "e66f278bc7ea2e4a17b5e4372759e0c54f324ef60921cb8f4c6c98818c5ae3ec",
+      "bytes": 187
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/callingEvent.ts",
+      "sha256": "aa84b5478a6f89990683ee51599743470564b04e50ec753df805d206e6d7045a",
+      "bytes": 642
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/callingEventKind.ts",
+      "sha256": "4a9bcdc15a149f94b29bcdebb0f1217843ff52fb3f32f5a7210a1f3e4c55139c",
+      "bytes": 343
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/callingEventMode.ts",
+      "sha256": "7b54e2cf64e5d9d8bd59f2bc02eee105ff4dfc4fd339400de90881ec24745d14",
+      "bytes": 299
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/callingInvite.ts",
+      "sha256": "4c5da49db42ac6ddf7be5ec03557ab99f9ab78bce0ba2ce31f3a8fe9a079da1c",
+      "bytes": 374
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/callingInviteMode.ts",
+      "sha256": "87121e45c40b6140142e895b9ea5a020bdfab5187a6ad97ac0fe6a391893040d",
+      "bytes": 303
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/callingMember.ts",
+      "sha256": "351ce5fac27d1a3eb74b05ae36bdd1a0f5da3fb2ff66278fc48adb4678eaf4c1",
+      "bytes": 213
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/callingSession.ts",
+      "sha256": "fc586316d186445871fd80c9aea5a485f9c8dfee1243337b4853c80558cb36d0",
+      "bytes": 278
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/callingUpdate.ts",
+      "sha256": "c515463db1906b1b76c5ee8e1159f9cb82cf00b079fe66d49adedbab9500906d",
+      "bytes": 452
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/callingUpdateAction.ts",
+      "sha256": "15b7a8e38c259947e3104336250e16d7d570bef9d5475b4476b8536d38abf8dd",
+      "bytes": 345
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/closeCallingAccount200.ts",
+      "sha256": "a5cd5921fb7b7e57bb8ccd3c28c23032859307cd97640fdcba1e6709798e7d24",
+      "bytes": 185
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/closeMemberAccount200.ts",
+      "sha256": "f6a4dfce411ff609324fdbc0d7eebf1c193a963d4f6cfd67dedee660cd55acf6",
+      "bytes": 184
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/communityPost.ts",
+      "sha256": "850d8336346bcb6ffde717103ac6c8cac56dc2fc34361225491f8cb3eaed1bf6",
+      "bytes": 364
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/communityPostInput.ts",
+      "sha256": "239884bdc1343e0f1ad8841421306c7720340b65b13026b356a468c69086a612",
+      "bytes": 323
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/deleteCommunityPost200.ts",
+      "sha256": "c991f888e68ec5fa09531b92b7ab333fedc908f93aea7f5b88c13e9d402cb590",
+      "bytes": 185
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/disconnectCalling200.ts",
+      "sha256": "c885ba6586735eefef4ad4c27464b2ee964ca762bf11b2a86bc3c4ece7d4b340",
+      "bytes": 183
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/endMemberSession200.ts",
+      "sha256": "8e193da4987960d744d4f4446763709cfb286c77a0f75f6243fd48c959c0b54b",
+      "bytes": 182
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/healthStatus.ts",
+      "sha256": "ed3fb2024d956aa0d02c5293413a3685ed0a2b8299ceaceedc963bcfe0a46bb9",
+      "bytes": 180
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/index.ts",
+      "sha256": "2aafb92e6a2bd323fedf62e2a70d7e071fe9998e2b3c9b87ad35da807aed9ac1",
+      "bytes": 2502
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/inviteCall200.ts",
+      "sha256": "0efc15e6844a6957f95b24b64f3f7302257f97cd525598ae39947979db6b47f4",
+      "bytes": 179
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/memberAccountClosure.ts",
+      "sha256": "a3b72a706f0e8857ef54947390c886739ad6b31f42d4f16d437ae86662014cbd",
+      "bytes": 364
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/memberAccountClosureAction.ts",
+      "sha256": "15a052706c07c3cfd8b3a9e192d128defc105691838ed4d52bcc13fd62452850",
+      "bytes": 351
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/memberCredentials.ts",
+      "sha256": "e666ec64d7ba800aa216184e9e23de06301bedfe297fe0ccf597f2c827c12755",
+      "bytes": 621
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/memberCredentialsIntent.ts",
+      "sha256": "56ffd40792d76eff40e3b39505c3397294c4e9c18a9b13250cac79d56fcc90e4",
+      "bytes": 333
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/memberCredentialsMethod.ts",
+      "sha256": "0a083a3fb25edf3b263c6c1001d946d2bbcc15c19654bf098bbd8be48ec6c9de",
+      "bytes": 327
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/memberEmailVerificationConfirm.ts",
+      "sha256": "988f45c9dd0627275949890a8ea217c8c0233f7394e137cb7137a992cbe5c7b0",
+      "bytes": 266
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/memberLoginSession.ts",
+      "sha256": "a3216f508bca3b4860a938f811fab20895a3d29445ba1a0edb07cacc72784a19",
+      "bytes": 374
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/memberLoginSessionMember.ts",
+      "sha256": "509f78b23ed89b646f56238fa272c363081ddf38511a3a1ff4a6c6e1b4bc16ac",
+      "bytes": 222
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/memberPasswordResetComplete.ts",
+      "sha256": "32ff95c7597757393b38f9ba9bfb360afc1eaa5993d91ee0b84564baed46b85f",
+      "bytes": 189
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/memberPasswordResetConfirm.ts",
+      "sha256": "677897ab5f87e1ece3bd09466299ded7e2d80f7b8469f8fd80a0485f09ba873f",
+      "bytes": 341
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/memberPasswordResetStart.ts",
+      "sha256": "6261baade1497777c2aca46d675f87d36d9088373d0abf46f1dd9cf27031f655",
+      "bytes": 215
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/memberSignupVerificationStart.ts",
+      "sha256": "a304b582085a6b2bac8c68edd8947b2ae2d936dd4dfe3412c3a300cf4884142c",
+      "bytes": 490
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/pollCalls200.ts",
+      "sha256": "988c37e9c46260f9a351658ce2922f38501cdc2fc9556ce2544bbe6d7a7cf4aa",
+      "bytes": 338
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/pollCallsParams.ts",
+      "sha256": "d850656331109ca00a7692c504c44c52d488f6ad0f74f3e87cecf3dd24a2bf85",
+      "bytes": 201
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/postReportInput.ts",
+      "sha256": "dadffdc99aa58c6f13f9bc471a64ebeb4d37930de47141ee14391e4b4f1835b2",
+      "bytes": 239
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/postReportReceipt.ts",
+      "sha256": "e21744bd3caa2f586d1ead46796a8fb9b6c8ede7bfa350fa2eec0c8cb73cdc42",
+      "bytes": 303
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/startMemberPasswordReset200.ts",
+      "sha256": "3784cf7c6d62047d06ff258ef960541b14b6b8c38f77503aa6b77e355c2f5377",
+      "bytes": 190
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/startMemberSignupVerification200.ts",
+      "sha256": "ac8c76e348c7659311781cf457227c6c69f2f86307487b2199b297a15e7070db",
+      "bytes": 195
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/updateCall200.ts",
+      "sha256": "ee902e8c05ae683e103089395d4c03f41e589818c0e2732c79537d37d2fb9656",
+      "bytes": 176
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/updateMemberPassword.ts",
+      "sha256": "84977b622ca6adfadd98e8f6890540e5ca4d9d852fd123b91aaca8f6f6f3194e",
+      "bytes": 332
+    },
+    {
+      "path": "lib/api-zod/src/generated/types/updateMemberPassword200.ts",
+      "sha256": "5bc8e695f2b370dfeffe3e5fbaa7b2811b87c0d44c07cf092ebb1a5f3c4cb93c",
+      "bytes": 186
+    },
+    {
+      "path": "lib/db/drizzle.config.ts",
+      "sha256": "57862221556f24a1accd28b283876930c403ad7c86b79d87cfb5c9c200ba6258",
+      "bytes": 352
+    },
+    {
+      "path": "lib/db/package.json",
+      "sha256": "80a3a0d4918e8a6c4e41d8b6728a346cc5141c34a55fcfcaf6102da0e156b867",
+      "bytes": 578
+    },
+    {
+      "path": "lib/db/tsconfig.json",
+      "sha256": "69c976d11de35f0ac391934625beeccdd1b2689ba5d0f14c54b5384d4c30a9c9",
+      "bytes": 244
+    },
+    {
+      "path": "lib/db/src/index.ts",
+      "sha256": "fc285bc83108137ba57c4c2774a35053e3c25fda1292c3d7a16a57d43dd9679c",
+      "bytes": 416
+    },
+    {
+      "path": "lib/db/src/schema/calling.ts",
+      "sha256": "1108bb960d01d7a6edb8d55cb9db524b3b5d428e97974a0740b0aa63d1896b3f",
+      "bytes": 3706
+    },
+    {
+      "path": "lib/db/src/schema/index.ts",
+      "sha256": "65825fedd8470c3dad56e595e1cedb434d1eec58a02936d7fcc319354dcbebcb",
+      "bytes": 760
+    },
+    {
+      "path": "scripts/check-package-manager.mjs",
+      "sha256": "3d367112b869889f65a0e8404adf9f1bcd427f23d1af4219eca5a31c55a846da",
+      "bytes": 171
+    },
+    {
+      "path": "scripts/doctor.mjs",
+      "sha256": "078e98183ce20f574b0781d266aa4565356722b879ed0cbac5b92313ffce9fea",
+      "bytes": 3241
+    },
+    {
+      "path": "scripts/local-config.mjs",
+      "sha256": "6bb245dfaec07474f678e1eeebb64dab94c9bc373a4bd3d02cb5541bb1231bd0",
+      "bytes": 3205
+    },
+    {
+      "path": "scripts/restore-db.mjs",
+      "sha256": "057917d63f04dd106e82264648b13d9626c9d260bc804e18dda8acb4f4bdb41a",
+      "bytes": 1240
+    },
+    {
+      "path": "scripts/run.mjs",
+      "sha256": "abf29633f7c5d3cb65c4b2f8bc1fa96ad2cb730a955c012deffd3c2b7e0362af",
+      "bytes": 2736
+    },
+    {
+      "path": "scripts/setup.mjs",
+      "sha256": "926fc791447e15dc4d6d14e097fded80faf4ced9a2d8f6c1f790b746b80c834c",
+      "bytes": 436
+    }
+  ]
+}

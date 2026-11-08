@@ -1,0 +1,29 @@
+{
+  "name": "jobconnect",
+  "version": "0.0.0",
+  "license": "MIT",
+  "scripts": {
+    "preinstall": "node scripts/check-package-manager.mjs",
+    "dev": "node --env-file-if-exists=.env scripts/run.mjs all",
+    "dev:api": "node --env-file-if-exists=.env scripts/run.mjs api",
+    "dev:mobile": "node --env-file-if-exists=.env scripts/run.mjs mobile",
+    "dev:phone": "node --env-file-if-exists=.env scripts/run.mjs phone",
+    "setup": "node --env-file-if-exists=.env scripts/setup.mjs",
+    "app:check": "node --env-file-if-exists=.env scripts/doctor.mjs",
+    "email:test": "node --env-file-if-exists=.env scripts/doctor.mjs --send",
+    "db:restore": "node --env-file-if-exists=.env scripts/restore-db.mjs",
+    "build": "node --env-file-if-exists=.env scripts/run.mjs build",
+    "serve:web": "pnpm --filter @workspace/jobconnect-mobile run serve",
+    "typecheck:libs": "tsc --build",
+    "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --if-present run typecheck"
+  },
+  "private": true,
+  "devDependencies": {
+    "prettier": "^3.9.6",
+    "typescript": "~5.9.3"
+  },
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=24 <25"
+  }
+}

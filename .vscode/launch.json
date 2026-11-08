@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug API (run frontend separately)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/artifacts/api-server/dist/index.mjs",
+      "cwd": "${workspaceFolder}/artifacts/api-server",
+      "preLaunchTask": "Build API",
+      "envFile": "${workspaceFolder}/.env",
+      "env": {
+        "NODE_ENV": "development",
+        "PORT": "8080"
+      },
+      "sourceMaps": true,
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
+    },
+    {
+      "name": "Open JobConnect in Chrome",
+      "type": "pwa-chrome",
+      "request": "launch",
+      "url": "http://localhost:8081",
+      "webRoot": "${workspaceFolder}/artifacts/jobconnect-mobile"
+    }
+  ]
+}

@@ -1,0 +1,932 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+paths:
+  /admin/session:
+    post:
+      operationId: createAdminSession
+      tags: [admin]
+      summary: Authenticate the configured administrator
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminCredentials"
+      responses:
+        "200":
+          description: Short-lived admin session
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminLoginSession"
+        "400":
+          $ref: "#/components/responses/CallingError"
+        "401":
+          $ref: "#/components/responses/CallingError"
+        "429":
+          $ref: "#/components/responses/CallingError"
+        "503":
+          $ref: "#/components/responses/CallingError"
+    get:
+      operationId: getAdminSession
+      tags: [admin]
+      security: [{ AdminAuth: [] }]
+      summary: Verify a live administrator session
+      responses:
+        "200":
+          description: Verified administrator
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminSessionInfo"
+        "401":
+          $ref: "#/components/responses/CallingError"
+    delete:
+      operationId: endAdminSession
+      tags: [admin]
+      security: [{ AdminAuth: [] }]
+      summary: Revoke an administrator session
+      responses:
+        "200":
+          description: Session revoked
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminLogoutResult"
+        "401":
+          $ref: "#/components/responses/CallingError"
+  /admin/dashboard:
+    get:
+      operationId: getAdminDashboard
+      tags: [admin]
+      security: [{ AdminAuth: [] }]
+      summary: Get current platform administration metrics
+      responses:
+        "200":
+          description: Current JobConnect dashboard metrics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminDashboard"
+        "401":
+          $ref: "#/components/responses/CallingError"
+        "503":
+          $ref: "#/components/responses/CallingError"
+  /admin/job-posts:
+    get:
+      operationId: listAdminJobPosts
+      tags: [admin]
+      security: [{ AdminAuth: [] }]
+      summary: List active users' job posts alphabetically
+      responses:
+        "200":
+          description: Current job posts visible to the community
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminJobPosts"
+        "401":
+          $ref: "#/components/responses/CallingError"
+        "503":
+          $ref: "#/components/responses/CallingError"
+  /admin/reports:
+    get:
+      operationId: listAdminReports
+      tags: [admin]
+      security: [{ AdminAuth: [] }]
+      summary: List user-submitted post reports
+      responses:
+        "200":
+          description: Recent post reports
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminPostReports"
+        "401":
+          $ref: "#/components/responses/CallingError"
+        "503":
+          $ref: "#/components/responses/CallingError"
+  /admin/reports/{reportId}:
+    patch:
+      operationId: updateAdminReport
+      tags: [admin]
+      security: [{ AdminAuth: [] }]
+      summary: Update the review status of a user-submitted report
+      parameters:
+        - name: reportId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminReportUpdateInput"
+      responses:
+        "200":
+          description: Updated report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminPostReport"
+        "400":
+          $ref: "#/components/responses/CallingError"
+        "401":
+          $ref: "#/components/responses/CallingError"
+        "404":
+          $ref: "#/components/responses/CallingError"
+        "503":
+          $ref: "#/components/responses/CallingError"
+  /posts/{postId}/reports:
+    post:
+      operationId: createPostReport
+      tags: [posts]
+      security: [{ MemberAuth: [] }]
+      summary: Submit a post report with a reason
+      parameters:
+        - name: postId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PostReportInput"
+      responses:
+        "201":
+          description: Report received
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PostReportReceipt"
+        "400":
+          $ref: "#/components/responses/CallingError"
+        "401":
+          $ref: "#/components/responses/CallingError"
+        "404":
+          $ref: "#/components/responses/CallingError"
+        "503":
+          $ref: "#/components/responses/CallingError"
+  /calling/session:
+    post:
+      operationId: connectCalling
+      tags: [calling]
+      summary: Sign in to or create a shared calling account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CallingCredentials"
+      responses:
+        "200":
+          description: Calling session
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CallingSession"
+        "400":
+          $ref: "#/components/responses/CallingError"
+        "401":
+          $ref: "#/components/responses/CallingError"
+        "409":
+          $ref: "#/components/responses/CallingError"
+        "429":
+          $ref: "#/components/responses/CallingError"
+  /members/session:
+    post:
+      operationId: createMemberSession
+      tags: [members]
+      summary: Sign in or create a community account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MemberCredentials"
+      responses:
+        "200":
+          description: Signed-in community member
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemberLoginSession"
+        "400":
+          $ref: "#/components/responses/CallingError"
+        "401":
+          $ref: "#/components/responses/CallingError"
+        "404":
+          $ref: "#/components/responses/CallingError"
+        "409":
+          $ref: "#/components/responses/CallingError"
+        "429":
+          $ref: "#/components/responses/CallingError"
+    delete:
+      operationId: endMemberSession
+      tags: [members]
+      security: [{ MemberAuth: [] }]
+      summary: Sign out and revoke the community session
+      responses:
+        "200":
+          description: Session revoked
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok]
+                properties:
+                  ok: { type: boolean }
+        "401":
+          $ref: "#/components/responses/CallingError"
+  /members/account:
+    post:
+      operationId: closeMemberAccount
+      tags: [members]
+      security: [{ MemberAuth: [] }]
+      summary: Deactivate or permanently delete the signed-in account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MemberAccountClosure"
+      responses:
+        "200":
+          description: Account closure completed
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok]
+                properties:
+                  ok: { type: boolean }
+        "400":
+          $ref: "#/components/responses/CallingError"
+        "401":
+          $ref: "#/components/responses/CallingError"
+        "404":
+          $ref: "#/components/responses/CallingError"
+  /members/password:
+    patch:
+      operationId: updateMemberPassword
+      tags: [members]
+      security: [{ MemberAuth: [] }]
+      summary: Change the signed-in member's password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateMemberPassword"
+      responses:
+        "200":
+          description: Password changed
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok]
+                properties:
+                  ok: { type: boolean }
+        "400":
+          $ref: "#/components/responses/CallingError"
+        "401":
+          $ref: "#/components/responses/CallingError"
+        "404":
+          $ref: "#/components/responses/CallingError"
+  /members/sign-up/verification:
+    post:
+      operationId: startMemberSignupVerification
+      tags: [members]
+      summary: Send a one-time code to verify a sign-up email
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MemberSignupVerificationStart"
+      responses:
+        "200":
+          description: Verification code sent
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok]
+                properties:
+                  ok: { type: boolean }
+        "400":
+          $ref: "#/components/responses/CallingError"
+        "409":
+          $ref: "#/components/responses/CallingError"
+        "429":
+          $ref: "#/components/responses/CallingError"
+        "503":
+          $ref: "#/components/responses/CallingError"
+  /members/sign-up/verification/confirm:
+    post:
+      operationId: verifyMemberSignup
+      tags: [members]
+      summary: Verify a sign-up code and create a member session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MemberEmailVerificationConfirm"
+      responses:
+        "200":
+          description: Verified member session
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemberLoginSession"
+        "400":
+          $ref: "#/components/responses/CallingError"
+        "401":
+          $ref: "#/components/responses/CallingError"
+        "409":
+          $ref: "#/components/responses/CallingError"
+  /members/password-reset/verification:
+    post:
+      operationId: startMemberPasswordReset
+      tags: [members]
+      summary: Send a password-reset code without revealing account existence
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MemberPasswordResetStart"
+      responses:
+        "200":
+          description: Request accepted
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok]
+                properties:
+                  ok: { type: boolean }
+        "400":
+          $ref: "#/components/responses/CallingError"
+        "429":
+          $ref: "#/components/responses/CallingError"
+        "503":
+          $ref: "#/components/responses/CallingError"
+  /members/password-reset/verification/confirm:
+    post:
+      operationId: verifyMemberPasswordReset
+      tags: [members]
+      summary: Verify a reset code and set a new password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MemberPasswordResetConfirm"
+      responses:
+        "200":
+          description: Password reset completed; the member must log in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemberPasswordResetComplete"
+        "400":
+          $ref: "#/components/responses/CallingError"
+        "401":
+          $ref: "#/components/responses/CallingError"
+  /posts:
+    get:
+      operationId: listCommunityPosts
+      tags: [posts]
+      security: [{ MemberAuth: [] }]
+      summary: List recent posts from active community members
+      responses:
+        "200":
+          description: Community feed
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/CommunityPost" }
+        "401":
+          $ref: "#/components/responses/CallingError"
+    post:
+      operationId: createCommunityPost
+      tags: [posts]
+      security: [{ MemberAuth: [] }]
+      summary: Publish a post to the community feed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommunityPostInput"
+      responses:
+        "201":
+          description: Community post created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityPost"
+        "400":
+          $ref: "#/components/responses/CallingError"
+        "401":
+          $ref: "#/components/responses/CallingError"
+  /posts/{postId}:
+    parameters:
+      - in: path
+        name: postId
+        required: true
+        schema: { type: string, minLength: 1, maxLength: 80 }
+    patch:
+      operationId: updateCommunityPost
+      tags: [posts]
+      security: [{ MemberAuth: [] }]
+      summary: Edit the signed-in member's post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommunityPostInput"
+      responses:
+        "200":
+          description: Community post updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityPost"
+        "401":
+          $ref: "#/components/responses/CallingError"
+        "404":
+          $ref: "#/components/responses/CallingError"
+    delete:
+      operationId: deleteCommunityPost
+      tags: [posts]
+      security: [{ MemberAuth: [] }]
+      summary: Delete the signed-in member's post
+      responses:
+        "200":
+          description: Community post deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok]
+                properties:
+                  ok: { type: boolean }
+        "401":
+          $ref: "#/components/responses/CallingError"
+        "404":
+          $ref: "#/components/responses/CallingError"
+  /calling/poll:
+    get:
+      operationId: pollCalls
+      tags: [calling]
+      security: [{ CallingAuth: [] }]
+      summary: Heartbeat, online members and private call events
+      parameters:
+        - in: query
+          name: after
+          schema: { type: integer, minimum: 0 }
+      responses:
+        "200":
+          description: Online members and private events
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [members, events, cursor]
+                properties:
+                  members:
+                    type: array
+                    items: { $ref: "#/components/schemas/CallingMember" }
+                  events:
+                    type: array
+                    items: { $ref: "#/components/schemas/CallingEvent" }
+                  cursor: { type: integer }
+        "401":
+          $ref: "#/components/responses/CallingError"
+  /calling/invite:
+    post:
+      operationId: inviteCall
+      tags: [calling]
+      security: [{ CallingAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CallingInvite"
+      responses:
+        "200":
+          description: Call invitation created
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [callId]
+                properties:
+                  callId: { type: string }
+        "400":
+          $ref: "#/components/responses/CallingError"
+        "401":
+          $ref: "#/components/responses/CallingError"
+        "409":
+          $ref: "#/components/responses/CallingError"
+  /calling/{callId}:
+    post:
+      operationId: updateCall
+      tags: [calling]
+      security: [{ CallingAuth: [] }]
+      parameters:
+        - in: path
+          name: callId
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CallingUpdate"
+      responses:
+        "200":
+          description: Call updated
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok]
+                properties:
+                  ok: { type: boolean }
+        "400":
+          $ref: "#/components/responses/CallingError"
+        "401":
+          $ref: "#/components/responses/CallingError"
+        "403":
+          $ref: "#/components/responses/CallingError"
+        "404":
+          $ref: "#/components/responses/CallingError"
+        "409":
+          $ref: "#/components/responses/CallingError"
+  /calling/session/end:
+    post:
+      operationId: disconnectCalling
+      tags: [calling]
+      security: [{ CallingAuth: [] }]
+      responses:
+        "200":
+          description: Session ended
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok]
+                properties:
+                  ok: { type: boolean }
+  /calling/account/close:
+    post:
+      operationId: closeCallingAccount
+      tags: [calling]
+      security: [{ CallingAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CallingClosure"
+      responses:
+        "200":
+          description: Shared calling account closed and sessions revoked
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok]
+                properties:
+                  ok: { type: boolean }
+        "401":
+          $ref: "#/components/responses/CallingError"
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+components:
+  securitySchemes:
+    AdminAuth:
+      type: http
+      scheme: bearer
+    CallingAuth:
+      type: http
+      scheme: bearer
+    MemberAuth:
+      type: http
+      scheme: bearer
+  responses:
+    CallingError:
+      description: Request could not be completed
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [message]
+            properties:
+              message: { type: string }
+  schemas:
+    AdminDashboard:
+      type: object
+      additionalProperties: false
+      required: [totalMembers, activeMembers, deactivatedMembers, deletedMembers, totalPosts, availableJobs, unavailableJobs, pendingReports, asOf]
+      properties:
+        totalMembers: { type: integer, minimum: 0 }
+        activeMembers: { type: integer, minimum: 0 }
+        deactivatedMembers: { type: integer, minimum: 0 }
+        deletedMembers: { type: integer, minimum: 0 }
+        totalPosts: { type: integer, minimum: 0 }
+        availableJobs: { type: integer, minimum: 0 }
+        unavailableJobs: { type: integer, minimum: 0 }
+        pendingReports: { type: integer, minimum: 0 }
+        asOf: { type: string, format: date-time }
+    AdminJobPost:
+      type: object
+      additionalProperties: false
+      required: [id, name, username, email, body, available, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        username: { type: string }
+        email: { type: string }
+        body: { type: string }
+        available: { type: boolean }
+        createdAt: { type: string, format: date-time }
+    AdminJobPosts:
+      type: array
+      items: { $ref: "#/components/schemas/AdminJobPost" }
+    AdminPostReportStatus:
+      type: string
+      enum: [pending, reviewed, dismissed]
+    AdminPostReport:
+      type: object
+      additionalProperties: false
+      required: [id, postId, postBody, postAuthor, reporterUsername, reporterName, reportedUsername, reportedName, reportCount, reason, status, createdAt, reviewedAt]
+      properties:
+        id: { type: string, format: uuid }
+        postId: { type: [string, "null"], format: uuid }
+        postBody: { type: string }
+        postAuthor: { type: string }
+        reporterUsername: { type: string }
+        reporterName: { type: string }
+        reportedUsername: { type: string }
+        reportedName: { type: string }
+        reportCount: { type: integer, minimum: 1 }
+        reason: { type: string }
+        status: { $ref: "#/components/schemas/AdminPostReportStatus" }
+        createdAt: { type: string, format: date-time }
+        reviewedAt: { type: [string, "null"], format: date-time }
+    AdminPostReports:
+      type: array
+      items: { $ref: "#/components/schemas/AdminPostReport" }
+    AdminReportUpdateInput:
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties:
+        status: { type: string, enum: [reviewed, dismissed] }
+    PostReportInput:
+      type: object
+      additionalProperties: false
+      required: [reason]
+      properties:
+        reason: { type: string, minLength: 3, maxLength: 500 }
+    PostReportReceipt:
+      type: object
+      additionalProperties: false
+      required: [id, status, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        status: { $ref: "#/components/schemas/AdminPostReportStatus" }
+        createdAt: { type: string, format: date-time }
+    AdminCredentials:
+      type: object
+      additionalProperties: false
+      required: [email, password]
+      properties:
+        email: { type: string, format: email, maxLength: 254 }
+        password: { type: string, minLength: 1, maxLength: 128 }
+    AdminSessionInfo:
+      type: object
+      required: [email, role, expiresAt]
+      properties:
+        email: { type: string, format: email }
+        role: { type: string, enum: [admin] }
+        expiresAt: { type: number }
+    AdminLoginSession:
+      type: object
+      required: [token, email, role, expiresAt]
+      properties:
+        token: { type: string }
+        email: { type: string, format: email }
+        role: { type: string, enum: [admin] }
+        expiresAt: { type: number }
+    AdminLogoutResult:
+      type: object
+      required: [ok]
+      properties:
+        ok: { type: boolean }
+    MemberCredentials:
+      type: object
+      additionalProperties: false
+      required: [intent, method, contact, password]
+      properties:
+        intent: { type: string, enum: [register, login] }
+        method: { type: string, enum: [email, phone] }
+        contact: { type: string, minLength: 3, maxLength: 254 }
+        password: { type: string, minLength: 8, maxLength: 128 }
+        name: { type: string, maxLength: 100 }
+        username: { type: string, maxLength: 30 }
+    MemberAccountClosure:
+      type: object
+      additionalProperties: false
+      required: [action, password]
+      properties:
+        action: { type: string, enum: [deactivate, delete] }
+        password: { type: string, minLength: 8, maxLength: 128 }
+    UpdateMemberPassword:
+      type: object
+      additionalProperties: false
+      required: [currentPassword, newPassword]
+      properties:
+        currentPassword: { type: string, minLength: 8, maxLength: 128 }
+        newPassword: { type: string, minLength: 8, maxLength: 128 }
+    MemberSignupVerificationStart:
+      type: object
+      additionalProperties: false
+      required: [email, password, name, username]
+      properties:
+        email: { type: string, format: email, maxLength: 254 }
+        password: { type: string, minLength: 8, maxLength: 128 }
+        name: { type: string, minLength: 1, maxLength: 100 }
+        username: { type: string, minLength: 1, maxLength: 30 }
+        phoneNumber: { type: string, maxLength: 20 }
+    MemberEmailVerificationConfirm:
+      type: object
+      additionalProperties: false
+      required: [email, code]
+      properties:
+        email: { type: string, format: email, maxLength: 254 }
+        code: { type: string, pattern: "^[0-9]{6}$" }
+    MemberPasswordResetStart:
+      type: object
+      additionalProperties: false
+      required: [email]
+      properties:
+        email: { type: string, format: email, maxLength: 254 }
+    MemberPasswordResetConfirm:
+      type: object
+      additionalProperties: false
+      required: [email, code, newPassword]
+      properties:
+        email: { type: string, format: email, maxLength: 254 }
+        code: { type: string, pattern: "^[0-9]{6}$" }
+        newPassword: { type: string, minLength: 8, maxLength: 128 }
+    MemberPasswordResetComplete:
+      type: object
+      required: [ok]
+      properties:
+        ok: { type: boolean, enum: [true] }
+    MemberLoginSession:
+      type: object
+      required: [token, expiresAt, member]
+      properties:
+        token: { type: string, minLength: 64, maxLength: 64 }
+        expiresAt: { type: number }
+        member:
+          type: object
+          required: [id, name, username]
+          properties:
+            id: { type: string, format: uuid }
+            name: { type: string }
+            username: { type: string }
+    CommunityPostInput:
+      type: object
+      additionalProperties: false
+      required: [clientId, body, isJob, available]
+      properties:
+        clientId: { type: string, minLength: 1, maxLength: 80 }
+        body: { type: string, maxLength: 500 }
+        isJob: { type: boolean }
+        available: { type: boolean }
+    CommunityPost:
+      type: object
+      required: [id, clientId, ownerId, author, body, isJob, available, likes, comments, shares, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        clientId: { type: string }
+        ownerId: { type: string, format: uuid }
+        author: { type: string }
+        body: { type: string }
+        isJob: { type: boolean }
+        available: { type: boolean }
+        likes: { type: integer }
+        comments: { type: integer }
+        shares: { type: integer }
+        createdAt: { type: string, format: date-time }
+    CallingClosure:
+      type: object
+      required: [action]
+      properties:
+        action: { type: string, enum: [delete, deactivate] }
+    CallingInvite:
+      type: object
+      required: [recipientId, mode, description]
+      properties:
+        recipientId: { type: string, format: uuid }
+        mode: { type: string, enum: [voice, video] }
+        description: { $ref: "#/components/schemas/CallingDescription" }
+    CallingUpdate:
+      type: object
+      required: [action]
+      properties:
+        action: { type: string, enum: [answer, decline, end, ice] }
+        description: { $ref: "#/components/schemas/CallingDescription" }
+        candidate: { $ref: "#/components/schemas/CallingCandidate" }
+    CallingCredentials:
+      type: object
+      required: [method, contact, password, name, username]
+      properties:
+        method: { type: string, enum: [email, phone] }
+        contact: { type: string, minLength: 5, maxLength: 254 }
+        password: { type: string, minLength: 8, maxLength: 128 }
+        name: { type: string, minLength: 1, maxLength: 160 }
+        username: { type: string, minLength: 1, maxLength: 80 }
+    CallingMember:
+      type: object
+      required: [id, name, username]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        username: { type: string }
+    CallingSession:
+      type: object
+      required: [token, member, cursor]
+      properties:
+        token: { type: string }
+        member: { $ref: "#/components/schemas/CallingMember" }
+        cursor: { type: integer }
+    CallingDescription:
+      type: object
+      required: [type, sdp]
+      properties:
+        type: { type: string, enum: [offer, answer] }
+        sdp: { type: string, minLength: 1, maxLength: 50000 }
+    CallingCandidate:
+      type: object
+      required: [candidate]
+      properties:
+        candidate: { type: string, maxLength: 4000 }
+        sdpMid: { type: [string, "null"], maxLength: 80 }
+        sdpMLineIndex: { type: [integer, "null"], minimum: 0 }
+    CallingEvent:
+      type: object
+      required: [kind, callId]
+      properties:
+        kind: { type: string, enum: [incoming, accepted, ice, ended] }
+        callId: { type: string }
+        mode: { type: string, enum: [voice, video] }
+        peer: { $ref: "#/components/schemas/CallingMember" }
+        description: { $ref: "#/components/schemas/CallingDescription" }
+        candidate: { $ref: "#/components/schemas/CallingCandidate" }
+        reason: { type: string }
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
